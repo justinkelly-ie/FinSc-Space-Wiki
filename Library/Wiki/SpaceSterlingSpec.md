@@ -1,7 +1,7 @@
 # Sterling Definitions in `FinSc-Space`
 
 `FinSc-Space` is the **Layer 2** observer-free geometry and blind evolution library built directly over `FinSc-Box`. Its modules divide cleanly into three roles:
-- `FinScSpace.Geometry.Affine` — emergent spatial atoms (`axisAtom`), coordinate bases (`AxisBasis`), metric `SymForm` pairings (`blueMetric2/3`, `redMetric2/3`, `greenMetric2`), Archimedes' quadrea (`archimedesQuadrea`), intrinsic $3\times 3$ vertex Gram determinants (`detSymMaxel3`), and universal polynomial-ring `QTT 0` theorems over `Box BoxInt (Space n)`.
+- `FinScSpace.Geometry.Affine` — emergent spatial atoms (`axisAtom`), coordinate bases (`AxisBasis`), dimension-polymorphic metric `SymForm` pairings (`blueMetric`, `redMetric`, `greenMetric2`), Archimedes' quadrea (`archimedesQuadrea`), intrinsic $3\times 3$ vertex Gram determinants (`detSymMaxel3`), and universal polynomial-ring `QTT 0` theorems over `Box BoxInt (Space n)`.
 - `FinScSpace.Geometry.Projective` — division-free projective `Proportion`s, metric-polymorphic spreads and crosses (`spreadBetween`, `crossBetween`, `spreadFromQuadrances`), universal `QTT 0` proofs of the Spread Law, Cross Law, and Blue+Red Triple Spread Laws, a unified metric-parameterized `Rotor` unifying $SO(3;\mathbb{Q})$ quaternions and $SO(1,2;\mathbb{Q})$ Wildberger Dihedrons, and $\mathbb{D}\otimes\mathbb{D}$ `AntisymForm` quaternion realizations.
 - `FinScSpace.Dynamics.{Evolution, FlatUniverse, HereditaryUniverse}` — frame-blind local quadratic exchange (`EvolutionState k`, `FlatBlackBox k`, `HereditaryBlackBox`). Crucially, `Dynamics` may import `Geometry.Affine` (so space remains translation-covariant without baking in global angles or preferred frames) and **never** imports `Geometry.Projective`.
 
