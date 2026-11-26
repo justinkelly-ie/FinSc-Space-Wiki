@@ -14,10 +14,13 @@ main = do
   putStrLn "========================================================"
   putStrLn "  [SpaceSterlingSpec]  All FinSc-Space Sterling definitions verified at QTT 0."
   putStrLn "  [SpaceGeometrySpec]  Triple Quad, Spread Law, SR & Regge QTT 0 proofs verified."
-  if checkSpaceDynamicsSuite
+  let gOk = checkSpaceGeometrySuite
+  let dOk = checkSpaceDynamicsSuite
+  if gOk && dOk
     then do
+      putStrLn "  [SpaceGeometrySpec]  Chromogeometry, Blue/Red Rotors, Wigner-Thomas & D(x)D verified."
       putStrLn "  [SpaceDynamicsSpec]  Blind local exchange & zero-tag 5-shape codec verified."
       putStrLn "✨ ALL FINSC-SPACE SPECIFICATIONS & STERLING AUDITS PASSED ✨"
     else do
-      putStrLn "❌ FINSC-SPACE SUITE FAILED"
+      putStrLn ("❌ FINSC-SPACE SUITE FAILED (geom=" ++ show gOk ++ ", dyn=" ++ show dOk ++ ")")
       exitFailure
