@@ -10,6 +10,7 @@ depends = base >= 0.8.0
 
 modules = Wiki.SpaceSterlingSpec
         , Wiki.SpaceGeometrySpec
+        , Wiki.SpaceDynamicsSpec
         , Wiki.Main
 
 main       = Wiki.Main

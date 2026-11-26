@@ -1,0 +1,71 @@
+# Frame-Blind Local Dynamics & Zero-Tag Hereditary Coding in `FinSc-Space`
+
+`FinScSpace.Dynamics` implements local, frame-blind evolution across arbitrary discrete coordinate bases `AxisBasis k` (`Space n` in `FlatUniverse` and emergent-dimension `PureMultiset` in `HereditaryUniverse`). By strict architectural rule, `Dynamics` imports only `FinSc-Box` and `FinScSpace.Geometry.Affine`—never `FinScSpace.Geometry.Projective`—so local physics evolves purely via translation-covariant site/edge `Maxel` differences without baking in global angles or external frames.
+
+```idris
+module Wiki.SpaceDynamicsSpec
+
+import FinScBox
+import FinScSpace
+import FinScSpace.Dynamics.Evolution
+import FinScSpace.Dynamics.HereditaryUniverse
+
+%default total
+```
+
+---
+
+## 1. Blind Local Exchange, Causal `1`-Hop Load & Bresenham Pacing
+
+Each closed state `EvolutionState k` carries three canonical `Maxel` channels:
+1. **`polarityMaxel` (`DiagAntisymForm`)**: half-stored signed site polarities `p(a)` on the diagonal and antisymmetric directed fluxes `u_{ab} = -u_{ba}` off the diagonal.
+2. **`loadMaxel` (`SymForm`)**: half-stored causal `1`-hop retarded interaction load sourced directly from `quadranceOf polarityMaxel` (`2 * p(a)^2` on sites and `u_{ab}^2` on links), shifted across nearest neighbors (`c = 1`) via `shiftConvolveMaxel`.
+3. **`throttleMaxel` (`SymForm`)**: integer Bresenham pacing accumulators (`paceStreamStep`), emitting `StreamSkip` pauses at **`0 GohBound`** cost on heavily loaded links while conserving linear polarity `p_A + p_B` and monotonically bounding local quadrance.
+
+Both linear evolution (`ModeLinear`) and factored throttled evolution (`ModeFactor outerPasses innerTicks`) share one `DynamicsParams` record parameterized strictly by `StepMode` and `BoxInt`.
+
+---
+
+## 2. Zero-Tag Five-Shape Hereditary Root Codec
+
+In `HereditaryUniverse`, an entire `EvolutionState PureMultiset` is folded directly into a single zero-sum `Configuration` root (`PureMultiset`, `sumHMSet root == 0`) with **zero synthetic integer tags**. Five mutually disjoint structural shapes coexist in one balanced hereditary multiset:
+1. **Active Vertex**: positive scalar axis atoms `{ [] : i }` (`isSiteKey`)
+2. **Active Directed Edge**: `{ wrapBox posA : +1, wrapBox posB : -1 }` (`mkEdgeKey`)
+3. **Causal Load Dipole**: `wrapBox (wrapBox loadM)` (`mkLoadKey`) paired with `mkLoadKey (-loadM)`
+4. **Throttle Balance Dipole**: `wrapBox { thrM : -1 }` (`mkThrottleKey`) paired with `mkThrottleKey (-thrM)`
+5. **Localized Sub-Config**: `{ wrapBox pos : +1, { payload : -2 } : +2 }` (`mkLocalizedKey`)
+
+Both `FlatBlackBox k` and `HereditaryBlackBox` expose linear `QTT 1` `App1` handles whose only inspection path is `observeFlatPure` / `observeHereditaryPure` returning `PureObservation u out` (`0 same : uOut = uIn`).
+
+---
+
+## 3. Compile-Time `QTT 0` & Runtime Dynamics Verification
+
+```idris
+public export
+checkSpaceDynamicsSuite : Bool
+checkSpaceDynamicsSuite =
+  let pLin = canonDynamicsParams ModeLinear
+      pSpr = canonDynamicsParams (ModeFactor 1 4)
+      dp   = seedBoundDipole (spaceBasis {n = 2}) [0, 0] [0, 1] 10
+      (st1, (y1, s1)) = stepDynamicsWith (spaceBasis {n = 2}) pLin dp
+  in (pLin /= pSpr) &&
+     isCanonicalEvolutionState dp &&
+     isCanonicalEvolutionState st1 &&
+     (y1 > 0) && (s1 == 0) &&
+     (stateQuadrance st1 <= stateQuadrance dp) &&
+     (statePolarityNet st1 + stateFluxNet st1 == 0) &&
+     stateFluxAntisym st1 &&
+     stateLoadSym st1 &&
+     checkTagFreePackUnpackRoundTrip
+
+public export
+0 prfSpaceDynamicsIdentities :
+  ( FinScSpace.Dynamics.Evolution.prfBoundDipoleZeroNet = Refl
+  , FinScSpace.Dynamics.Evolution.prfQuadranceMaxelTotalMass = Refl
+  , FinScSpace.Dynamics.Evolution.prfBondFluxCausesDipoleSplit = Refl
+  , FinScSpace.Dynamics.HereditaryUniverse.prfFiveShapesDisjoint = Refl
+  , FinScSpace.Dynamics.HereditaryUniverse.prfTagFreeActiveVertexZeroSum = Refl
+  )
+prfSpaceDynamicsIdentities = (Refl, Refl, Refl, Refl, Refl)
+```

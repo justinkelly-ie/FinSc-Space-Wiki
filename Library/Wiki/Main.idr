@@ -1,7 +1,9 @@
 module Wiki.Main
 
+import System
 import Wiki.SpaceSterlingSpec
 import Wiki.SpaceGeometrySpec
+import Wiki.SpaceDynamicsSpec
 
 %default total
 
@@ -12,4 +14,10 @@ main = do
   putStrLn "========================================================"
   putStrLn "  [SpaceSterlingSpec]  All FinSc-Space Sterling definitions verified at QTT 0."
   putStrLn "  [SpaceGeometrySpec]  Triple Quad, Spread Law, SR & Regge QTT 0 proofs verified."
-  putStrLn "✨ ALL FINSC-SPACE SPECIFICATIONS & STERLING AUDITS PASSED ✨"
+  if checkSpaceDynamicsSuite
+    then do
+      putStrLn "  [SpaceDynamicsSpec]  Blind local exchange & zero-tag 5-shape codec verified."
+      putStrLn "✨ ALL FINSC-SPACE SPECIFICATIONS & STERLING AUDITS PASSED ✨"
+    else do
+      putStrLn "❌ FINSC-SPACE SUITE FAILED"
+      exitFailure
