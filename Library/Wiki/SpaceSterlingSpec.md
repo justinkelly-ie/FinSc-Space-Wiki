@@ -24,7 +24,7 @@ Following *Rebuilding Pure Mathematics*, each named `data` or `record` type in `
 | `Rotor` | `Geometry.Projective` — `record Rotor (rotorScalar : BoxInt, rotorBivector : Box BoxInt (Fin 3))` | **Yes** | **Recognition:** `isValidRotor` checks AVL invariants on `rotorBivector` and excludes `(0, [])`. **Equality:** exact spinor `Eq Rotor` (plus projective $\mathbb{P}^3$ ray equivalence `sameProjectiveRotor`). |
 | `CausalLorentzType` | `Geometry.Projective` — 5-way causal regime enum | **Yes** | Finite 5-constructor inductive type; structural `Eq CausalLorentzType`. |
 | `StepMode` | `Dynamics.Evolution` — `ModeLinear \| ModeFactor Nat Nat` | **Yes** | Finite tagged sum over `Nat`; structural `Eq StepMode`. |
-| `DynamicsParams` | `Dynamics.Evolution` — 7-field step-parameter bundle | **Yes** | Records over `StepMode` and `BoxInt`; componentwise `Eq DynamicsParams`. |
+| `DynamicsParams` | `Dynamics.Evolution` — 7-field step-parameter bundle | **Yes** | **Recognition:** `isValidDynamicsParams` (`dpGenM0 >= 2`, positive divisors, `0 <= dpDecayNum <= dpDecayDen`, positive `ModeFactor` counts). **Equality:** `Eq DynamicsParams`. |
 | `EvolutionState k` | `Dynamics.Evolution` — `(polarityMaxel, loadMaxel, throttleMaxel)` | **Yes** | **Recognition:** `isCanonicalEvolutionState` checks `isCanonicalMaxel` on all 3 channels. **Equality:** `Ord k => Eq (EvolutionState k)`. |
 | `PacedPassAcc k` | `Dynamics.Evolution` — internal sweep accumulator | **Yes** | Canonical `Maxel` channels + `Nat` yield/skip counters; `Ord k => Eq (PacedPassAcc k)`. |
 | `RootUnpackAcc` | `Dynamics.HereditaryUniverse` — `(keptNonField, stateData)` | **Yes** | Decoded `Box` + `EvolutionState PureMultiset`; `Eq RootUnpackAcc`. |
@@ -59,6 +59,10 @@ public export
       (pa == pa) &&
       (ua == ua) &&
       (ModeLinear == ModeLinear) &&
+      isValidDynamicsParams (canonDynamicsParams ModeLinear) &&
+      not (isValidDynamicsParams (MkDynamicsParams (ModeFactor 0 1) 7 0 16 7 32 1)) &&
+      isJust (toSubsetBy isValidProportion pHalf) &&
+      isNothing (toSubsetBy isValidProportion pZero) &&
       (canonDynamicsParams ModeLinear == canonDynamicsParams ModeLinear) &&
       (HyperbolicLorentzBoost == HyperbolicLorentzBoost)) = True
 prfSpaceSterlingSuite = Refl
