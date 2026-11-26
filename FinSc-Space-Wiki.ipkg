@@ -1,0 +1,17 @@
+package FinSc-Space-Wiki
+version = 0.1.0
+authors = "Justin"
+brief   = "FinSc-Space-Wiki: Sterling Definitions & Literate Rational Geometry / Relativity Proofs for FinSc-Space"
+
+depends = base >= 0.8.0
+        , linear
+        , FinSc-Box
+        , FinSc-Space
+
+modules = Wiki.SpaceSterlingSpec
+        , Wiki.SpaceGeometrySpec
+        , Wiki.Main
+
+main       = Wiki.Main
+executable = "finsc-space-wiki"
+sourcedir  = "Library"
