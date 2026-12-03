@@ -21,7 +21,6 @@ Following *Rebuilding Pure Mathematics*, each named `data` or `record` type in `
 | Type | Module & Definition | Sterling? | Recognition, Equality & Rationale |
 | :--- | :--- | :--- | :--- |
 | `Proportion` | `Geometry.Projective` — `record Proportion (propNum, propDen : BoxInt)` | **Yes** | **Recognition:** `isValidProportion` excludes `[0 : 0]` (`isAffineRatio` additionally excludes `den == 0`). **Equality:** cross-multiplication `p1.propNum * p2.propDen == p2.propNum * p1.propDen` restricted to valid proportions, preserving transitivity. |
-| `Rotor` | `Geometry.Projective` — `Rotor = Box BoxInt (Fin 4)` | **Yes** | **Recognition:** `isValidRotor` checks AVL invariants and excludes `BoxLeaf`. **Equality:** `Eq (Box BoxInt (Fin 4))` (plus projective $\mathbb{P}^3$ ray equivalence `sameProjectiveRotor`). |
 | `CausalLorentzType` | `Geometry.Projective` — 5-way causal regime enum | **Yes** | Finite 5-constructor inductive type; structural `Eq CausalLorentzType`. |
 | `StepMode` | `Dynamics.Evolution` — `ModeLinear \| ModeFactor Nat Nat` | **Yes** | Finite tagged sum over `Nat`; structural `Eq StepMode`. |
 | `DynamicsParams` | `Dynamics.Evolution` — 7-field step-parameter bundle | **Yes** | **Recognition:** `isValidDynamicsParams` (`dpGenM0 >= 2`, positive divisors, `0 <= dpDecayNum <= dpDecayDen`, positive `ModeFactor` counts). **Equality:** `Eq DynamicsParams`. |
