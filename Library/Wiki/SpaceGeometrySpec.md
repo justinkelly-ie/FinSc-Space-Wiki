@@ -108,16 +108,17 @@ prfReggeVertexCurvatureRegimes = Refl
 
 ## 4. Chromogeometry, Metric Rotors, Wigner–Thomas Precession & $\mathbb{D}\otimes\mathbb{D}$ Quaternions
 
-The compiled suite below verifies all static Layer 2 Chromogeometry, Blue/Red `Rotor` homomorphism, 5-way `CausalLorentzType` classification, Wigner–Thomas precession antisymmetry, and `AntisymForm` quaternion identities (migrated directly from the top-level suite so Layer 2 owns its full geometric verification):
+The compiled suite below verifies all static Layer 2 Chromogeometry, Blue/Red `Rotor` composition laws, 5-way `CausalLorentzType` classification, Wigner–Thomas precession antisymmetry, and `AntisymForm` quaternion identities (migrated directly from the top-level suite so Layer 2 owns its full geometric verification):
 
 ```idris
 public export
 spreadLawHolds : Ord k => Maxel BoxInt k k SymForm -> (v1, v2 : Box BoxInt k) -> Bool
 spreadLawHolds g v1 v2 =
-  let (s1, s2, s3) = triangleSpreads g v1 v2
-      q1   = metricQuadrance g v1
-      q2   = metricQuadrance g v2
+  let gm   = gramMaxel2 g v1 v2
+      q1   = lookupMaxel FZ FZ gm
+      q2   = lookupMaxel (FS FZ) (FS FZ) gm
       q3   = metricQuadrance g (subM v2 v1)
+      (s1, s2, s3) = triangleSpreads g v1 v2
       quad = MkProportion (triangleQuadrea g v1 v2) (4 * q1 * q2 * q3)
       per  = \s, q => MkProportion s.propNum (s.propDen * q)
   in (per s1 q1 == quad) && (per s2 q2 == quad) && (per s3 q3 == quad)

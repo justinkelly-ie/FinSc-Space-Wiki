@@ -1,6 +1,6 @@
 # Frame-Blind Local Dynamics & Zero-Tag Hereditary Coding in `FinSc-Space`
 
-`FinScSpace.Dynamics` implements local, frame-blind evolution across arbitrary discrete coordinate bases `AxisBasis k` (`Space n` in `FlatUniverse` and emergent-dimension `PureMultiset` in `HereditaryUniverse`). By strict architectural rule, `Dynamics` imports only `FinSc-Box` and `FinScSpace.Geometry.Affine`—never `FinScSpace.Geometry.Projective`—so local physics evolves purely via translation-covariant site/edge `Maxel` differences without baking in global angles or external frames.
+`FinScSpace.Dynamics` implements local, frame-blind evolution across arbitrary discrete coordinate bases `AxisBasis k` (`Space n` in `ClosedBox (AxisBasis k) (EvolutionState k)` and emergent-dimension `PureMultiset` in `HereditaryUniverse`). By strict architectural rule, `Dynamics` imports only `FinSc-Box` and `FinScSpace.Geometry.Affine`—never `FinScSpace.Geometry.Projective`—so local physics evolves purely via translation-covariant site/edge `Maxel` differences without baking in global angles or external frames.
 
 ```idris
 module Wiki.SpaceDynamicsSpec
@@ -35,7 +35,7 @@ In `HereditaryUniverse`, an entire `EvolutionState PureMultiset` is folded direc
 4. **Throttle Balance Dipole**: `wrapBox { thrM : -1 }` (`mkThrottleKey`) paired with `mkThrottleKey (-thrM)`
 5. **Localized Sub-Config**: `{ wrapBox pos : +1, { payload : -2 } : +2 }` (`mkLocalizedKey`)
 
-Both `FlatBlackBox k` and `HereditaryBlackBox` expose linear `QTT 1` `App1` handles whose only inspection path is `observeFlatPure` / `observeHereditaryPure` returning `PureObservation u out` (`0 same : uOut = uIn`).
+Both Model A (`ClosedBox (AxisBasis k) (EvolutionState k)`) and Model B (`ClosedBox () Configuration`) share one linear `QTT 1` `ClosedBox` `App1` handle whose only inspection path is `observeClosedPure` / `observeClosedLens` returning `PureObservation u out` (`0 same : uOut = uIn`).
 
 ---
 
