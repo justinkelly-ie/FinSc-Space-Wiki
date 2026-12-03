@@ -26,7 +26,6 @@ Following *Rebuilding Pure Mathematics*, each named `data` or `record` type in `
 | `StepMode` | `Dynamics.Evolution` — `ModeLinear \| ModeFactor Nat Nat` | **Yes** | Finite tagged sum over `Nat`; structural `Eq StepMode`. |
 | `DynamicsParams` | `Dynamics.Evolution` — 7-field step-parameter bundle | **Yes** | **Recognition:** `isValidDynamicsParams` (`dpGenM0 >= 2`, positive divisors, `0 <= dpDecayNum <= dpDecayDen`, positive `ModeFactor` counts). **Equality:** `Eq DynamicsParams`. |
 | `EvolutionState k` | `Dynamics.Evolution` — `(polarityMaxel, loadMaxel, throttleMaxel)` | **Yes** | **Recognition:** `isCanonicalEvolutionState` checks `isCanonicalMaxel` on all 3 channels. **Equality:** `Ord k => Eq (EvolutionState k)`. |
-| `PacedPassAcc k` | `Dynamics.Evolution` — internal sweep accumulator | **Yes** | Canonical `Maxel` channels + `Nat` yield/skip counters; `Ord k => Eq (PacedPassAcc k)`. |
 | `RootUnpackAcc` | `Dynamics.HereditaryUniverse` — `(keptNonField, stateData)` | **Yes** | Decoded `Box` + `EvolutionState PureMultiset`; `Eq RootUnpackAcc`. |
 | `AxisBasis k` | `Geometry.Affine` — basis adapter record | **No (Adapter Record)** | Bundles coordinate conversion procedures (`axisStep`, `isOddAxis`, `toSiteMSet`, `fromSiteMSet`); equality is over its finite basis key trees (`baseAxes`, `unitAxes`), not the functions. |
 | `ClosedBox ctx s` | `Dynamics.ClosedUniverse` — linear `App1` universe handle | **No (Linear Handle)** | Opaque QTT `1` runtime handle enforcing closed causal evolution (`ClosedBox (AxisBasis k) (EvolutionState k)` and `ClosedBox () Configuration`); `closeClosed0D` extracts the Sterling inner state. |
@@ -43,7 +42,6 @@ public export
        r1    = MkRotor 2 (vec3Box 1 (-1) 2)
        r2    = MkRotor (3 * r1.rotorScalar) (scaleM (MkBoxInt 3) r1.rotorBivector)
        st    = seedBoundDipole (spaceBasis {n = 2}) [0, 0] [0, 1] 10
-       pa    = MkPacedPassAcc st.polarityMaxel st.throttleMaxel 2 1
        ua    = MkRootUnpackAcc BoxLeaf (seedBoundDipole (pureMSetBasis 2) [0, 0] [0, 1] 10)
    in not (isValidProportion pZero) &&
       isValidProportion pHalf &&
@@ -55,7 +53,6 @@ public export
       sameProjectiveRotor r1 r2 &&
       isCanonicalEvolutionState st &&
       (st == st) &&
-      (pa == pa) &&
       (ua == ua) &&
       (ModeLinear == ModeLinear) &&
       isValidDynamicsParams (canonDynamicsParams ModeLinear) &&
