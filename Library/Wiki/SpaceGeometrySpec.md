@@ -83,7 +83,7 @@ prfSpecialRelativityViaRationalTrig = Refl
 In simplicial General Relativity (Regge calculus), curvature is intrinsic to edge quadrances rather than a global flat coordinate chart:
 - `spreadFromQuadrances` extracts triangle spreads directly from local tick/optical quadrances `(Q1, Q2, Q3)` induced by causal `loadMaxel` interaction load and `StreamSkip` time dilation in `FinScSpace.Dynamics`.
 - **Why Triple-Spread closure alone is insufficient for vertex curvature:** Both a curved regular tetrahedron corner (three equilateral triangles of $Q = 1$, $3 \times 60^\circ = 180^\circ$) and a flat Euclidean plane (three isosceles $1\text{-}1\text{-}3$ triangles, $3 \times 120^\circ = 360^\circ$) have apex spread `3 : 4` and satisfy `isTripleSpreadClosed (3:4) (3:4) (3:4) == True`!
-- Forming the $3\times 3$ intrinsic scaled vertex Gram matrix `gramFromQuadrances3` and evaluating its exact determinant `detSymMaxel3` separates the curvature regimes polynomially (`+4 > 0` for a positively curved tetrahedron tip, `0` for flat Euclidean space, `-32 < 0` for a negatively curved hyperbolic saddle) with zero $\arccos$ or square roots.
+- Forming the $3\times 3$ intrinsic scaled vertex Gram matrix `gramFromEdgeQuadrances` and evaluating its exact determinant `detSymMaxel3` separates the curvature regimes polynomially (`+4 > 0` for a positively curved tetrahedron tip, `0` for flat Euclidean space, `-32 < 0` for a negatively curved hyperbolic saddle) with zero $\arccos$ or square roots.
 
 At the architectural boundary, `FinScSpace.Dynamics` imports only `Geometry.Affine` (never `Geometry.Projective`), ensuring blind local evolution depends strictly on translation-covariant site/edge `Maxel` differences while `FinSc-Lens` applies `Geometry.Projective` frames and spread readouts externally.
 
@@ -92,9 +92,15 @@ public export
 0 prfReggeVertexCurvatureRegimes :
   (let sTet  = spreadFromQuadrances 1 1 1
        sFlat = spreadFromQuadrances 1 1 3
-       dTet  = detSymMaxel3 (gramFromQuadrances3 1 1 1 1 1 1)
-       dFlat = detSymMaxel3 (gramFromQuadrances3 1 1 1 3 3 3)
-       dSad  = detSymMaxel3 (gramFromQuadrances3 1 1 1 4 4 4)
+       edgeQ = \qSpoke, qBase =>
+                 the (Maxel BoxInt (Fin 4) (Fin 4) SymForm) $
+                   fromListMaxel
+                     [ (FZ, FS FZ, qSpoke), (FZ, FS (FS FZ), qSpoke), (FZ, FS (FS (FS FZ)), qSpoke)
+                     , (FS FZ, FS (FS FZ), qBase), (FS FZ, FS (FS (FS FZ)), qBase), (FS (FS FZ), FS (FS (FS FZ)), qBase)
+                     ]
+       dTet  = detSymMaxel3 (gramFromEdgeQuadrances (edgeQ 1 1))
+       dFlat = detSymMaxel3 (gramFromEdgeQuadrances (edgeQ 1 3))
+       dSad  = detSymMaxel3 (gramFromEdgeQuadrances (edgeQ 1 4))
    in (sTet == MkProportion 3 4) &&
       (sFlat == MkProportion 3 4) &&
       isTripleSpreadClosed sTet sTet sTet &&
