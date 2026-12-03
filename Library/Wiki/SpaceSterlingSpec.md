@@ -37,9 +37,6 @@ public export
   (let pZero = MkProportion 0 0
        pHalf = MkProportion 1 2
        pTwo4 = MkProportion 2 4
-       rBad  = mkRotor 0 BoxLeaf
-       r1    = mkRotor 2 (vec3Box 1 (-1) 2)
-       r2    = scaleM (MkBoxInt 3) r1
        st    = seedBoundDipole (spaceBasis {n = 2}) [0, 0] [0, 1] 10
        ua    = MkRootUnpackAcc BoxLeaf (seedBoundDipole (pureMSetBasis 2) [0, 0] [0, 1] 10)
    in not (isValidProportion pZero) &&
@@ -47,9 +44,6 @@ public export
       isAffineRatio pHalf &&
       (pHalf == pTwo4) &&
       not (pZero == pHalf) &&
-      not (isValidRotor rBad) &&
-      isValidRotor r1 &&
-      sameProjectiveRotor r1 r2 &&
       isCanonicalEvolutionState st &&
       (st == st) &&
       (ua == ua) &&

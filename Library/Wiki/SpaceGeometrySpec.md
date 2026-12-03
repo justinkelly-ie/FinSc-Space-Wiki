@@ -132,36 +132,35 @@ checkSpaceGeometrySuite =
       aG = triangleQuadrea greenMetric2 p1 p2
       chromoOk = (aB == 484) && (aB == negate aR) && (aB == negate aG) &&
                  spreadLawHolds blueMetric p1 p2 && spreadLawHolds greenMetric2 p1 p2
-      obsR  = mkRotor 2 (vec3Box 1 (-1) 2)
+      obsV  = vec3Box 1 (-1) 2
       vBlue = vec3Box 3 (-2) 5
-      bRot1 = mkRotor 1 (vec3Box 1 0 0)
-      mB1   = rotorActionMaxel blueMetric bRot1
-      mB2   = rotorActionMaxel blueMetric obsR
-      mB12  = rotorActionMaxel blueMetric (composeRotor blueMetric obsR bRot1)
-      nBlue = rotorNorm blueMetric obsR
+      mB1   = frameActionMaxel3 blueMetric 1 (vec3Box 1 0 0)
+      mB2   = frameActionMaxel3 blueMetric 2 obsV
+      mB12  = frameActionMaxel3 blueMetric 1 (vec3Box 3 1 3)
+      nBlue = 4 + metricQuadrance blueMetric obsV
       blueOk = (composeMaxel mB2 mB1 == mB12) &&
                (actMaxelR mB2 (actMaxelR mB1 vBlue) == actMaxelR mB12 vBlue) &&
                (metricQuadrance blueMetric (actMaxelR mB2 vBlue) == nBlue * nBlue * metricQuadrance blueMetric vBlue)
-      g2   = pythGeneratorTriple 2
-      bst  = boostFromQuadraticTriple g2
-      wB   = actMaxelR (rotorActionMaxel redMetric bst) (vec3Box 1 0 0)
-      nB   = rotorNorm redMetric bst
-      rA1  = boostRotorAxis1 3 1; rA2 = boostRotorAxis2 2 1
-      mR1  = rotorActionMaxel redMetric rA2; mR2 = rotorActionMaxel redMetric rA1
-      mR12 = rotorActionMaxel redMetric (composeRotor redMetric rA1 rA2)
-      redOk = isQuadraticTriple g2 && (wB == vec3Box 90 54 0) &&
+      (MkQuadraticTriple gA gB gR) = pythGeneratorTriple 2
+      wB   = actMaxelR (frameActionMaxel3 redMetric (gR + gB) (vec3Box 0 0 (negate gA))) (vec3Box 1 0 0)
+      nB   = (gR + gB) * (gR + gB) + metricQuadrance redMetric (vec3Box 0 0 (negate gA))
+      dA1  = dihedron2 3 0 0 (-1); dA2 = dihedron2 2 0 1 0
+      mR1  = frameActionMaxel3 redMetric 2 (vec3Box 0 1 0)
+      mR2  = frameActionMaxel3 redMetric 3 (vec3Box 0 0 (-1))
+      mR12 = frameActionMaxel3 redMetric 6 (vec3Box 1 3 (-2))
+      redOk = isQuadraticTriple (pythGeneratorTriple 2) && (wB == vec3Box 90 54 0) &&
               (MkProportion (lookupBox (FS FZ) wB) (lookupBox FZ wB) == MkProportion 3 5) &&
               (spreadBetween redMetric (vec3Box 1 0 0) wB == MkProportion (-9) 16) &&
               (metricQuadrance redMetric wB == nB * nB) && (composeMaxel mR2 mR1 == mR12)
-      classes = map classifyRedRotor
-                  [ spatialRotationRotor 2 1, boostRotorAxis1 2 1, parabolicNullRotor 3 2
-                  , mkRotor 0 (vec3Box 1 0 0), mkRotor 1 (vec3Box 0 1 0) ]
+      classes = map classifyDihedron2
+                  [ dihedron2 2 1 0 0, dihedron2 2 0 0 (-1), dihedron2 3 2 0 2
+                  , dihedron2 0 1 0 0, dihedron2 1 0 1 0 ]
       classOk = classes == [ EllipticSpatialRotation, HyperbolicLorentzBoost, ParabolicNullRotation
                            , InvolutionHalfTurn, SingularNullRotor ]
-      p12 = composeRotor redMetric rA1 rA2
-      p21 = composeRotor redMetric rA2 rA1
-      t12 = lookupBox FZ (rotorBivector p12)
-      t21 = lookupBox FZ (rotorBivector p21)
+      p12 = composeMaxel dA1 dA2
+      p21 = composeMaxel dA2 dA1
+      t12 = lookupMaxel (FS FZ) FZ p12 - lookupMaxel FZ (FS FZ) p12
+      t21 = lookupMaxel (FS FZ) FZ p21 - lookupMaxel FZ (FS FZ) p21
       wigOk = (t12 /= 0) && (t12 == negate t21)
       gi = toGeneralMaxel quatUnitI; gj = toGeneralMaxel quatUnitJ; gk = toGeneralMaxel quatUnitK
       mxlOk = (composeMaxel epsilonDihedronMaxel2 epsilonDihedronMaxel2 == emptyMaxel) &&
