@@ -166,5 +166,11 @@ checkSpaceGeometrySuite =
       gi = toGeneralMaxel quatUnitI; gj = toGeneralMaxel quatUnitJ; gk = toGeneralMaxel quatUnitK
       mxlOk = (composeMaxel epsilonDihedronMaxel2 epsilonDihedronMaxel2 == emptyMaxel) &&
               (composeMaxel gi gj == gk) && isCanonicalMaxel quatUnitI
-  in chromoOk && blueOk && redOk && classOk && wigOk && mxlOk
+      lcNull = selfCaretHMSet (lightConeBoxHMSet 3 3)
+      lcInt  = selfCaretHMSet (lightConeBoxHMSet 5 3)
+      (nullPart, intPart) = partitionNullInteriorHMSet lcNull
+      algOk  = (nullPart /= emptyHMSet) && (intPart /= emptyHMSet) &&
+               (fst (partitionNullInteriorHMSet lcInt) == emptyHMSet) &&
+               (scaleExponentsHMSet 2 (spreadZHMSet 2) == caretHMSet (spreadZHMSet 2) (wrapBox (scalarKeyHMSet 2)))
+  in chromoOk && blueOk && redOk && classOk && wigOk && mxlOk && algOk
 ```
