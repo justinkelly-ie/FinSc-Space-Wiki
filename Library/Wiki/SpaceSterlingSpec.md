@@ -21,7 +21,7 @@ Following *Rebuilding Pure Mathematics*, each named `data` or `record` type in `
 | Type | Module & Definition | Sterling? | Recognition, Equality & Rationale |
 | :--- | :--- | :--- | :--- |
 | `Proportion` | `Geometry.Projective` — `record Proportion (propNum, propDen : BoxInt)` | **Yes** | **Recognition:** `isValidProportion` excludes `[0 : 0]` (`isAffineRatio` additionally excludes `den == 0`). **Equality:** cross-multiplication `p1.propNum * p2.propDen == p2.propNum * p1.propDen` restricted to valid proportions, preserving transitivity. |
-| `Rotor` | `Geometry.Projective` — `record Rotor (rotorScalar : BoxInt, rotorBivector : Box BoxInt (Fin 3))` | **Yes** | **Recognition:** `isValidRotor` checks AVL invariants on `rotorBivector` and excludes `(0, [])`. **Equality:** exact spinor `Eq Rotor` (plus projective $\mathbb{P}^3$ ray equivalence `sameProjectiveRotor`). |
+| `Rotor` | `Geometry.Projective` — `Rotor = Box BoxInt (Fin 4)` | **Yes** | **Recognition:** `isValidRotor` checks AVL invariants and excludes `BoxLeaf`. **Equality:** `Eq (Box BoxInt (Fin 4))` (plus projective $\mathbb{P}^3$ ray equivalence `sameProjectiveRotor`). |
 | `CausalLorentzType` | `Geometry.Projective` — 5-way causal regime enum | **Yes** | Finite 5-constructor inductive type; structural `Eq CausalLorentzType`. |
 | `StepMode` | `Dynamics.Evolution` — `ModeLinear \| ModeFactor Nat Nat` | **Yes** | Finite tagged sum over `Nat`; structural `Eq StepMode`. |
 | `DynamicsParams` | `Dynamics.Evolution` — 7-field step-parameter bundle | **Yes** | **Recognition:** `isValidDynamicsParams` (`dpGenM0 >= 2`, positive divisors, `0 <= dpDecayNum <= dpDecayDen`, positive `ModeFactor` counts). **Equality:** `Eq DynamicsParams`. |
@@ -38,9 +38,9 @@ public export
   (let pZero = MkProportion 0 0
        pHalf = MkProportion 1 2
        pTwo4 = MkProportion 2 4
-       rBad  = MkRotor 0 BoxLeaf
-       r1    = MkRotor 2 (vec3Box 1 (-1) 2)
-       r2    = MkRotor (3 * r1.rotorScalar) (scaleM (MkBoxInt 3) r1.rotorBivector)
+       rBad  = mkRotor 0 BoxLeaf
+       r1    = mkRotor 2 (vec3Box 1 (-1) 2)
+       r2    = scaleM (MkBoxInt 3) r1
        st    = seedBoundDipole (spaceBasis {n = 2}) [0, 0] [0, 1] 10
        ua    = MkRootUnpackAcc BoxLeaf (seedBoundDipole (pureMSetBasis 2) [0, 0] [0, 1] 10)
    in not (isValidProportion pZero) &&

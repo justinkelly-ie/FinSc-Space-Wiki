@@ -132,9 +132,9 @@ checkSpaceGeometrySuite =
       aG = triangleQuadrea greenMetric2 p1 p2
       chromoOk = (aB == 484) && (aB == negate aR) && (aB == negate aG) &&
                  spreadLawHolds blueMetric p1 p2 && spreadLawHolds greenMetric2 p1 p2
-      obsR  = MkRotor 2 (vec3Box 1 (-1) 2)
+      obsR  = mkRotor 2 (vec3Box 1 (-1) 2)
       vBlue = vec3Box 3 (-2) 5
-      bRot1 = MkRotor 1 (vec3Box 1 0 0)
+      bRot1 = mkRotor 1 (vec3Box 1 0 0)
       mB1   = rotorActionMaxel blueMetric bRot1
       mB2   = rotorActionMaxel blueMetric obsR
       mB12  = rotorActionMaxel blueMetric (composeRotor blueMetric obsR bRot1)
@@ -155,13 +155,13 @@ checkSpaceGeometrySuite =
               (metricQuadrance redMetric wB == nB * nB) && (composeMaxel mR2 mR1 == mR12)
       classes = map classifyRedRotor
                   [ spatialRotationRotor 2 1, boostRotorAxis1 2 1, parabolicNullRotor 3 2
-                  , MkRotor 0 (vec3Box 1 0 0), MkRotor 1 (vec3Box 0 1 0) ]
+                  , mkRotor 0 (vec3Box 1 0 0), mkRotor 1 (vec3Box 0 1 0) ]
       classOk = classes == [ EllipticSpatialRotation, HyperbolicLorentzBoost, ParabolicNullRotation
                            , InvolutionHalfTurn, SingularNullRotor ]
       p12 = composeRotor redMetric rA1 rA2
       p21 = composeRotor redMetric rA2 rA1
-      t12 = lookupBox FZ p12.rotorBivector
-      t21 = lookupBox FZ p21.rotorBivector
+      t12 = lookupBox FZ (rotorBivector p12)
+      t21 = lookupBox FZ (rotorBivector p21)
       wigOk = (t12 /= 0) && (t12 == negate t21)
       gi = toGeneralMaxel quatUnitI; gj = toGeneralMaxel quatUnitJ; gk = toGeneralMaxel quatUnitK
       mxlOk = (composeMaxel epsilonDihedronMaxel2 epsilonDihedronMaxel2 == emptyMaxel) &&
