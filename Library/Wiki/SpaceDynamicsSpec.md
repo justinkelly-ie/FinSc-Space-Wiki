@@ -1,6 +1,6 @@
 # Frame-Blind Local Dynamics & Zero-Tag Hereditary Coding in `FinSc-Space`
 
-`FinScSpace.Dynamics` implements local, frame-blind evolution across arbitrary discrete coordinate bases `AxisBasis k` (`Space n` in `ClosedBox (AxisBasis k) (EvolutionState k)` and emergent-dimension `PureMultiset` in `HereditaryUniverse`). By strict architectural rule, `Dynamics` imports only `FinSc-Box` and `FinScSpace.Geometry.Affine`—never `FinScSpace.Geometry.Projective`—so local physics evolves purely via translation-covariant site/edge `Maxel` differences without baking in global angles or external frames.
+`FinScSpace.Dynamics` implements local, frame-blind evolution across arbitrary discrete coordinate bases `AxisBasis k` (`Space n` in `ClosedBox (AxisBasis k) (EvolutionState k)` and emergent-dimension `PureMultiset` in `HereditaryUniverse`). By strict architectural rule, `Dynamics` imports only `FinSc-Box` and `FinScSpace.Geometry.Affine`—never `FinScSpace.Geometry.Projective`—so local physics evolves purely via translation-covariant site/edge nested `Box` differences without baking in global angles or external frames.
 
 ```idris
 module Wiki.SpaceDynamicsSpec
@@ -17,10 +17,10 @@ import FinScSpace.Dynamics.HereditaryUniverse
 
 ## 1. Blind Local Exchange, Causal `1`-Hop Load & Bresenham Pacing
 
-Each closed state `EvolutionState k` carries three canonical `Maxel` channels:
-1. **`polarityMaxel` (`DiagAntisymForm`)**: half-stored signed site polarities `p(a)` on the diagonal and antisymmetric directed fluxes `u_{ab} = -u_{ba}` off the diagonal.
-2. **`loadMaxel` (`SymForm`)**: half-stored causal `1`-hop retarded interaction load sourced directly from `quadranceOf polarityMaxel` (`2 * p(a)^2` on sites and `u_{ab}^2` on links), shifted across nearest neighbors (`c = 1`) via `shiftConvolveMaxel`.
-3. **`throttleMaxel` (`SymForm`)**: integer Bresenham pacing accumulators (`paceStreamStep`), emitting `StreamSkip` pauses at **`0 GohBound`** cost on heavily loaded links while conserving linear polarity `p_A + p_B` and monotonically bounding local quadrance.
+Each closed state `EvolutionState k` carries three canonical nested `Box (Box BoxInt k) k` channels:
+1. **`polarityBox`**: signed site polarities `p(a)` on the diagonal and antisymmetric directed fluxes `u_{ab} = -u_{ba}` off the diagonal.
+2. **`loadBox`**: symmetric causal `1`-hop retarded interaction load sourced directly from `quadranceOf polarityBox` (`2 * p(a)^2` on sites and `u_{ab}^2` on links), shifted across nearest neighbors (`c = 1`) via `shiftConvolveNested`.
+3. **`throttleBox`**: symmetric integer Bresenham pacing accumulators (`paceStreamStep`), emitting `StreamSkip` pauses at **`0 GohBound`** cost on heavily loaded links while conserving linear polarity `p_A + p_B` and monotonically bounding local quadrance.
 
 Both linear evolution (`ModeLinear`) and factored throttled evolution (`ModeFactor outerPasses innerTicks`) share one `DynamicsParams` record parameterized strictly by `StepMode` and `BoxInt`.
 
@@ -62,7 +62,7 @@ checkSpaceDynamicsSuite =
 public export
 0 prfSpaceDynamicsIdentities :
   ( FinScSpace.Dynamics.Evolution.prfBoundDipoleZeroNet = Refl
-  , FinScSpace.Dynamics.Evolution.prfQuadranceMaxelTotalMass = Refl
+  , FinScSpace.Dynamics.Evolution.prfQuadranceBoxTotalMass = Refl
   , FinScSpace.Dynamics.Evolution.prfBondFluxCausesDipoleSplit = Refl
   , FinScSpace.Dynamics.HereditaryUniverse.prfFiveShapesDisjoint = Refl
   , FinScSpace.Dynamics.HereditaryUniverse.prfTagFreeActiveVertexZeroSum = Refl

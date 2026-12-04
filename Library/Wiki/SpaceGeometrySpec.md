@@ -38,7 +38,7 @@ prfUniversalAffineAndBoostTheoremsHold = (Refl, Refl, Refl, Refl)
 
 ## 2. Projective Spread Law & Why It Drives Special Relativity
 
-Under **any** symmetric bilinear metric `Maxel` $g$ (`SymForm`), the **spread** and **cross** between two displacements $u, v$ are purely rational `Proportion`s computed from their $2\times 2$ Gram determinant:
+Under **any** symmetric bilinear nested `Box` metric $g$, the **spread** and **cross** between two displacements $u, v$ are purely rational `Proportion`s computed from their $2\times 2$ Gram determinant:
 
 $$s_g(u, v) = \frac{Q_g(u) Q_g(v) - \langle u, v \rangle_g^2}{Q_g(u) Q_g(v)}, \qquad c_g(u, v) = \frac{\langle u, v \rangle_g^2}{Q_g(u) Q_g(v)}, \qquad s_g + c_g = 1.$$
 
@@ -48,7 +48,7 @@ Because `prfSpreadAndCrossLawUniversal` proves $4 \det(\text{Gram}_i) = A(Q_1, Q
    $$c_{\text{Red}} = \frac{1}{1 - \beta^2} = \gamma^2, \qquad s_{\text{Red}} = -\frac{\beta^2}{1 - \beta^2} = -\gamma^2\beta^2.$$
    For the canonical $(3, 4, 5)$ boost ($\beta = 3/5$), `crossBetween redMetric` yields `25 : 16` ($\gamma^2 = (5/4)^2$) and `spreadBetween redMetric` yields `-9 : 16`, with $25/16 + (-9/16) = 1$ and no square roots anywhere.
 2. **Minkowski Twin Paradox (`A_Red < 0`):** Consider an outbound-and-return worldline triangle `(0, 0) -> (5, 3) -> (10, 0)` under `redMetric`. Both legs have quadrance $Q_1 = Q_2 = 5^2 - 3^2 = 16$ ($\tau_{\text{out}} + \tau_{\text{back}} = 8$), while the inertial stay-at-home leg has $Q_3 = 10^2 = 100$ ($\tau_{\text{stay}} = 10 > 8$). Because the triangle is non-collinear in Minkowski signature, `triangleQuadrea redMetric` flips sign to `-3600 < 0`—expressing the reversed twin proper-time inequality purely polynomially—while the Red Spread Law still holds on all three vertices.
-3. **Einstein Velocity Addition = Red Triple Spread Law:** Collinear velocities satisfy `prfTripleSpreadBlueAndRedUniversal`: composing $\beta_1 = 3/5$ and $\beta_2 = 3/5$ gives $\beta_{12} = (3/5 + 3/5)/(1 + 9/25) = 15/17$, whose Red spread $-225/64$ closes `isTripleSpreadClosed` (`(-9/16, -9/16, -225/64)`) to `0` without $\tanh$ or rapidity logarithms. Meanwhile non-collinear boosts generate a non-zero timelike Wigner–Thomas precession component (`prfWignerThomasPrecession`), and $\mathbb{D}\otimes\mathbb{D}$ embeds Euclidean `AntisymForm` quaternion units (`prfQuaternionFromDihedronTensor`).
+3. **Einstein Velocity Addition = Red Triple Spread Law:** Collinear velocities satisfy `prfTripleSpreadBlueAndRedUniversal`: composing $\beta_1 = 3/5$ and $\beta_2 = 3/5$ gives $\beta_{12} = (3/5 + 3/5)/(1 + 9/25) = 15/17$, whose Red spread $-225/64$ closes `isTripleSpreadClosed` (`(-9/16, -9/16, -225/64)`) to `0` without $\tanh$ or rapidity logarithms. Meanwhile non-collinear boosts generate a non-zero timelike Wigner–Thomas precession component (`prfWignerThomasPrecession`), `prfDihedronZ2AndCaretLaw` proves $\mathbb{Z}_2$ diagonal/off-diagonal closure and Caret light-cone null separation, and $\mathbb{D}\otimes\mathbb{D}$ embeds Euclidean antisymmetric nested `Box` quaternion units (`prfQuaternionFromDihedronTensor`).
 
 ```idris
 public export
@@ -81,11 +81,11 @@ prfSpecialRelativityViaRationalTrig = Refl
 ## 3. Intrinsic Rational Regge Curvature (General Relativity) & Blind Dynamics
 
 In simplicial General Relativity (Regge calculus), curvature is intrinsic to edge quadrances rather than a global flat coordinate chart:
-- `spreadFromQuadrances` extracts triangle spreads directly from local tick/optical quadrances `(Q1, Q2, Q3)` induced by causal `loadMaxel` interaction load and `StreamSkip` time dilation in `FinScSpace.Dynamics`.
+- `spreadFromQuadrances` extracts triangle spreads directly from local tick/optical quadrances `(Q1, Q2, Q3)` induced by causal `loadBox` interaction load and `StreamSkip` time dilation in `FinScSpace.Dynamics`.
 - **Why Triple-Spread closure alone is insufficient for vertex curvature:** Both a curved regular tetrahedron corner (three equilateral triangles of $Q = 1$, $3 \times 60^\circ = 180^\circ$) and a flat Euclidean plane (three isosceles $1\text{-}1\text{-}3$ triangles, $3 \times 120^\circ = 360^\circ$) have apex spread `3 : 4` and satisfy `isTripleSpreadClosed (3:4) (3:4) (3:4) == True`!
-- Forming the $3\times 3$ intrinsic scaled vertex Gram matrix `gramFromEdgeQuadrances` and evaluating its exact determinant `detSymMaxel3` separates the curvature regimes polynomially (`+4 > 0` for a positively curved tetrahedron tip, `0` for flat Euclidean space, `-32 < 0` for a negatively curved hyperbolic saddle) with zero $\arccos$ or square roots.
+- Forming the $3\times 3$ intrinsic scaled vertex Gram matrix `gramFromEdgeQuadrances` and evaluating its exact determinant `detSymBox3` separates the curvature regimes polynomially (`+4 > 0` for a positively curved tetrahedron tip, `0` for flat Euclidean space, `-32 < 0` for a negatively curved hyperbolic saddle) with zero $\arccos$ or square roots.
 
-At the architectural boundary, `FinScSpace.Dynamics` imports only `Geometry.Affine` (never `Geometry.Projective`), ensuring blind local evolution depends strictly on translation-covariant site/edge `Maxel` differences while `FinSc-Lens` applies `Geometry.Projective` frames and spread readouts externally.
+At the architectural boundary, `FinScSpace.Dynamics` imports only `Geometry.Affine` (never `Geometry.Projective`), ensuring blind local evolution depends strictly on translation-covariant site/edge nested `Box` differences while `FinSc-Lens` applies `Geometry.Projective` frames and spread readouts externally.
 
 ```idris
 public export
@@ -93,14 +93,14 @@ public export
   (let sTet  = spreadFromQuadrances 1 1 1
        sFlat = spreadFromQuadrances 1 1 3
        edgeQ = \qSpoke, qBase =>
-                 the (Maxel BoxInt (Fin 4) (Fin 4) SymForm) $
-                   fromListMaxel
+                 the (Box (Box BoxInt (Fin 4)) (Fin 4)) $
+                   fromListSymNested
                      [ (FZ, FS FZ, qSpoke), (FZ, FS (FS FZ), qSpoke), (FZ, FS (FS (FS FZ)), qSpoke)
                      , (FS FZ, FS (FS FZ), qBase), (FS FZ, FS (FS (FS FZ)), qBase), (FS (FS FZ), FS (FS (FS FZ)), qBase)
                      ]
-       dTet  = detSymMaxel3 (gramFromEdgeQuadrances (edgeQ 1 1))
-       dFlat = detSymMaxel3 (gramFromEdgeQuadrances (edgeQ 1 3))
-       dSad  = detSymMaxel3 (gramFromEdgeQuadrances (edgeQ 1 4))
+       dTet  = detSymBox3 (gramFromEdgeQuadrances (edgeQ 1 1))
+       dFlat = detSymBox3 (gramFromEdgeQuadrances (edgeQ 1 3))
+       dSad  = detSymBox3 (gramFromEdgeQuadrances (edgeQ 1 4))
    in (sTet == MkProportion 3 4) &&
       (sFlat == MkProportion 3 4) &&
       isTripleSpreadClosed sTet sTet sTet &&
@@ -112,17 +112,17 @@ prfReggeVertexCurvatureRegimes = Refl
 
 ---
 
-## 4. Chromogeometry, Metric Rotors, Wigner–Thomas Precession & $\mathbb{D}\otimes\mathbb{D}$ Quaternions
+## 4. Chromogeometry, Metric Frames, Wigner–Thomas Precession & $\mathbb{D}\otimes\mathbb{D}$ Quaternions
 
-The compiled suite below verifies all static Layer 2 Chromogeometry, Blue/Red `Rotor` composition laws, 5-way `CausalLorentzType` classification, Wigner–Thomas precession antisymmetry, and `AntisymForm` quaternion identities (migrated directly from the top-level suite so Layer 2 owns its full geometric verification):
+The compiled suite below verifies all static Layer 2 Chromogeometry, Blue/Red frame composition laws, 5-way `CausalLorentzType` classification, Wigner–Thomas precession antisymmetry, `partitionDiagOffNested` $\mathbb{Z}_2$ grading, and nested `Box` quaternion identities (migrated directly from the top-level suite so Layer 2 owns its full geometric verification):
 
 ```idris
 public export
-spreadLawHolds : Ord k => Maxel BoxInt k k SymForm -> (v1, v2 : Box BoxInt k) -> Bool
+spreadLawHolds : Ord k => Box (Box BoxInt k) k -> (v1, v2 : Box BoxInt k) -> Bool
 spreadLawHolds g v1 v2 =
-  let gm   = gramMaxel2 g v1 v2
-      q1   = lookupMaxel FZ FZ gm
-      q2   = lookupMaxel (FS FZ) (FS FZ) gm
+  let gm   = gramBox2 g v1 v2
+      q1   = lookupNestedBox FZ FZ gm
+      q2   = lookupNestedBox (FS FZ) (FS FZ) gm
       q3   = metricQuadrance g (subM v2 v1)
       (s1, s2, s3) = triangleSpreads g v1 v2
       quad = MkProportion (triangleQuadrea g v1 v2) (4 * q1 * q2 * q3)
@@ -140,42 +140,43 @@ checkSpaceGeometrySuite =
                  spreadLawHolds blueMetric p1 p2 && spreadLawHolds greenMetric2 p1 p2
       obsV  = vec3Box 1 (-1) 2
       vBlue = vec3Box 3 (-2) 5
-      mB1   = frameActionMaxel3 blueMetric 1 (vec3Box 1 0 0)
-      mB2   = frameActionMaxel3 blueMetric 2 obsV
-      mB12  = frameActionMaxel3 blueMetric 1 (vec3Box 3 1 3)
+      mB1   = frameActionBox3 blueMetric 1 (vec3Box 1 0 0)
+      mB2   = frameActionBox3 blueMetric 2 obsV
+      mB12  = frameActionBox3 blueMetric 1 (vec3Box 3 1 3)
       nBlue = 4 + metricQuadrance blueMetric obsV
-      blueOk = (composeMaxel mB2 mB1 == mB12) &&
-               (actMaxelR mB2 (actMaxelR mB1 vBlue) == actMaxelR mB12 vBlue) &&
-               (metricQuadrance blueMetric (actMaxelR mB2 vBlue) == nBlue * nBlue * metricQuadrance blueMetric vBlue)
+      blueOk = (composeNested mB2 mB1 == mB12) &&
+               (actNestedR mB2 (actNestedR mB1 vBlue) == actNestedR mB12 vBlue) &&
+               (metricQuadrance blueMetric (actNestedR mB2 vBlue) == nBlue * nBlue * metricQuadrance blueMetric vBlue)
       (MkQuadraticTriple gA gB gR) = pythGeneratorTriple 2
-      wB   = actMaxelR (frameActionMaxel3 redMetric (gR + gB) (vec3Box 0 0 (negate gA))) (vec3Box 1 0 0)
+      wB   = actNestedR (frameActionBox3 redMetric (gR + gB) (vec3Box 0 0 (negate gA))) (vec3Box 1 0 0)
       nB   = (gR + gB) * (gR + gB) + metricQuadrance redMetric (vec3Box 0 0 (negate gA))
       dA1  = dihedron2 3 0 0 (-1); dA2 = dihedron2 2 0 1 0
-      mR1  = frameActionMaxel3 redMetric 2 (vec3Box 0 1 0)
-      mR2  = frameActionMaxel3 redMetric 3 (vec3Box 0 0 (-1))
-      mR12 = frameActionMaxel3 redMetric 6 (vec3Box 1 3 (-2))
+      mR1  = frameActionBox3 redMetric 2 (vec3Box 0 1 0)
+      mR2  = frameActionBox3 redMetric 3 (vec3Box 0 0 (-1))
+      mR12 = frameActionBox3 redMetric 6 (vec3Box 1 3 (-2))
       redOk = isQuadraticTriple (pythGeneratorTriple 2) && (wB == vec3Box 90 54 0) &&
               (MkProportion (lookupBox (FS FZ) wB) (lookupBox FZ wB) == MkProportion 3 5) &&
               (spreadBetween redMetric (vec3Box 1 0 0) wB == MkProportion (-9) 16) &&
-              (metricQuadrance redMetric wB == nB * nB) && (composeMaxel mR2 mR1 == mR12)
+              (metricQuadrance redMetric wB == nB * nB) && (composeNested mR2 mR1 == mR12)
       classes = map classifyDihedron2
                   [ dihedron2 2 1 0 0, dihedron2 2 0 0 (-1), dihedron2 3 2 0 2
                   , dihedron2 0 1 0 0, dihedron2 1 0 1 0 ]
       classOk = classes == [ EllipticSpatialRotation, HyperbolicLorentzBoost, ParabolicNullRotation
                            , InvolutionHalfTurn, SingularNullRotor ]
-      p12 = composeMaxel dA1 dA2
-      p21 = composeMaxel dA2 dA1
-      t12 = lookupMaxel (FS FZ) FZ p12 - lookupMaxel FZ (FS FZ) p12
-      t21 = lookupMaxel (FS FZ) FZ p21 - lookupMaxel FZ (FS FZ) p21
+      p12 = composeNested dA1 dA2
+      p21 = composeNested dA2 dA1
+      t12 = lookupNestedBox (FS FZ) FZ p12 - lookupNestedBox FZ (FS FZ) p12
+      t21 = lookupNestedBox (FS FZ) FZ p21 - lookupNestedBox FZ (FS FZ) p21
       wigOk = (t12 /= 0) && (t12 == negate t21)
-      gi = toGeneralMaxel quatUnitI; gj = toGeneralMaxel quatUnitJ; gk = toGeneralMaxel quatUnitK
-      mxlOk = (composeMaxel epsilonDihedronMaxel2 epsilonDihedronMaxel2 == emptyMaxel) &&
-              (composeMaxel gi gj == gk) && isCanonicalMaxel quatUnitI
+      gi = quatUnitI; gj = quatUnitJ; gk = quatUnitK
+      mxlOk = (composeNested epsilonDihedron2 epsilonDihedron2 == BoxLeaf) &&
+              (composeNested gi gj == gk) && isCanonicalNestedBox quatUnitI
       lcNull = selfCaretHMSet (lightConeBoxHMSet 3 3)
       lcInt  = selfCaretHMSet (lightConeBoxHMSet 5 3)
       (nullPart, intPart) = partitionNullInteriorHMSet lcNull
       algOk  = (nullPart /= emptyHMSet) && (intPart /= emptyHMSet) &&
                (fst (partitionNullInteriorHMSet lcInt) == emptyHMSet) &&
-               (scaleExponentsHMSet 2 (spreadZHMSet 2) == caretHMSet (spreadZHMSet 2) (wrapBox (scalarKeyHMSet 2)))
+               (scaleExponentsHMSet 2 (spreadZHMSet 2) == caretHMSet (spreadZHMSet 2) (wrapBox (scalarKeyHMSet 2))) &&
+               checkDihedronZ2AndCaretLaw
   in chromoOk && blueOk && redOk && classOk && wigOk && mxlOk && algOk
 ```
