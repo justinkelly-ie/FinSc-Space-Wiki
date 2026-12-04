@@ -94,7 +94,7 @@ public export
        sFlat = spreadFromQuadrances 1 1 3
        edgeQ = \qSpoke, qBase =>
                  the (Box (Box BoxInt (Fin 4)) (Fin 4)) $
-                   fromListSymNested
+                   fromListMirroredNested id
                      [ (FZ, FS FZ, qSpoke), (FZ, FS (FS FZ), qSpoke), (FZ, FS (FS (FS FZ)), qSpoke)
                      , (FS FZ, FS (FS FZ), qBase), (FS FZ, FS (FS (FS FZ)), qBase), (FS (FS FZ), FS (FS (FS FZ)), qBase)
                      ]

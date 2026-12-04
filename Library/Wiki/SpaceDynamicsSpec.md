@@ -31,8 +31,8 @@ Both linear evolution (`ModeLinear`) and factored throttled evolution (`ModeFact
 In `HereditaryUniverse`, an entire `EvolutionState PureMultiset` is folded directly into a single zero-sum `Configuration` root (`PureMultiset`, `sumHMSet root == 0`) with **zero synthetic integer tags**. Five mutually disjoint structural shapes coexist in one balanced hereditary multiset:
 1. **Active Vertex**: positive scalar axis atoms `{ [] : i }` (`isSiteKey`)
 2. **Active Directed Edge**: `{ wrapBox posA : +1, wrapBox posB : -1 }` (`mkEdgeKey`)
-3. **Causal Load Dipole**: `wrapBox (wrapBox loadM)` (`mkLoadKey = mkSignedWrapKey 1`) paired with `mkLoadKey (-loadM)`
-4. **Throttle Balance Dipole**: `wrapBox { thrM : -1 }` (`mkThrottleKey = mkSignedWrapKey (-1)`) paired with `mkThrottleKey (-thrM)`
+3. **Causal Load Dipole**: `wrapBox (wrapBox loadM)` (`mkSignedWrapKey 1`) paired with `mkSignedWrapKey 1 (-loadM)`
+4. **Throttle Balance Dipole**: `wrapBox { thrM : -1 }` (`mkSignedWrapKey (-1)`) paired with `mkSignedWrapKey (-1) (-thrM)`
 5. **Localized Sub-Config**: `{ wrapBox pos : +1, { payload : -2 } : +2 }` (`mkLocalizedKey`)
 
 Both Model A (`ClosedBox (AxisBasis k) (EvolutionState k)`) and Model B (`ClosedBox () Configuration`) share one linear `QTT 1` `ClosedBox` `App1` handle whose only inspection path is `observeClosedPure` / `observeClosedLens` returning `PureObservation u out` (`0 same : uOut = uIn`).
