@@ -18,7 +18,7 @@ main = do
   let dOk = checkSpaceDynamicsSuite
   if gOk && dOk
     then do
-      putStrLn "  [SpaceGeometrySpec]  Chromogeometry, Blue/Red Rotors, Wigner-Thomas & D(x)D verified."
+      putStrLn "  [SpaceGeometrySpec]  Chromogeometry, Blue/Red Frames, Z2 Grading & Caret Laws verified."
       putStrLn "  [SpaceDynamicsSpec]  Blind local exchange & zero-tag 5-shape codec verified."
       putStrLn "✨ ALL FINSC-SPACE SPECIFICATIONS & STERLING AUDITS PASSED ✨"
     else do

@@ -2,7 +2,7 @@
 
 `FinSc-Space` is the **Layer 2** observer-free geometry and blind evolution library built directly over `FinSc-Box`. Its modules divide cleanly into three roles:
 - `FinScSpace.Geometry.Affine` — emergent spatial atoms (`axisAtom`), coordinate bases (`AxisBasis`), dimension-polymorphic nested `Box` metric pairings (`blueMetric`, `redMetric`, `greenMetric`), Archimedes' quadrea (`archimedesQuadrea`), intrinsic $3\times 3$ vertex Gram determinants (`FinScBox.Box.det`), and universal polynomial-ring `QTT 0` theorems over `Box BoxInt (Space n)`.
-- `FinScSpace.Geometry.Projective` — division-free projective `Proportion`s, metric-polymorphic spreads and crosses (`spreadBetween`, `crossBetween`, `spreadFromQuadrances`), universal `QTT 0` proofs of the Spread Law, Cross Law, and Blue+Red Triple Spread Laws, unified metric-parameterized frame actions unifying $SO(3;\mathbb{Q})$ quaternions and $SO(1,2;\mathbb{Q})$ Wildberger Dihedrons, $\mathbb{Z}_2$-graded `partitionDiagOffNested` + Caret laws, and $\mathbb{D}\otimes\mathbb{D}$ nested `Box` quaternion realizations.
+- `FinScSpace.Geometry.Projective` — division-free projective `Proportion`s, metric-polymorphic spreads and crosses (`spreadBetween`, `crossBetween`, `spreadFromQuadrances`), universal `QTT 0` proofs of the Spread Law, Cross Law, and Blue+Red Triple Spread Laws, unified metric-parameterized `frameActionBox` frames unifying $SO(3;\mathbb{Q})$ and $SO(1,2;\mathbb{Q})$, `CausalLorentzType` / `classifyPlaneOn`, general $\mathbb{Z}_2$ bipartite `filterNestedBox` + `partitionDiagOffNested` collapse, and `HereditaryMSet` Caret laws.
 - `FinScSpace.Dynamics.{Evolution, ClosedUniverse, HereditaryUniverse}` — frame-blind local quadratic exchange (`EvolutionState k`, `ClosedBox ctx s`). Crucially, `Dynamics` may import `Geometry.Affine` (so space remains translation-covariant without baking in global angles or preferred frames) and **never** imports `Geometry.Projective`.
 
 ```idris
@@ -21,7 +21,7 @@ Following *Rebuilding Pure Mathematics*, each named `data` or `record` type in `
 | Type | Module & Definition | Sterling? | Recognition, Equality & Rationale |
 | :--- | :--- | :--- | :--- |
 | `Proportion` | `Geometry.Projective` — `record Proportion (propNum, propDen : BoxInt)` | **Yes** | **Recognition:** `isValidProportion` excludes `[0 : 0]` (`isAffineRatio` additionally excludes `den == 0`). **Equality:** cross-multiplication `p1.propNum * p2.propDen == p2.propNum * p1.propDen` restricted to valid proportions, preserving transitivity. |
-| `CausalLorentzType` | `Geometry.Projective` — 5-way causal regime enum | **Yes** | Finite 5-constructor inductive type; structural `Eq CausalLorentzType`. |
+| `CausalLorentzType` | `Geometry.Projective` — 5-way causal regime enum (`classifyPlaneOn`) | **Yes** | Finite 5-constructor inductive type classifying any 2-key planar operator via `tr^2` vs. `4 * det`; structural `Eq CausalLorentzType`. |
 | `StepMode` | `Dynamics.Evolution` — `ModeLinear \| ModeFactor Nat Nat` | **Yes** | Finite tagged sum over `Nat`; structural `Eq StepMode`. |
 | `DynamicsParams` | `Dynamics.Evolution` — 7-field step-parameter bundle | **Yes** | **Recognition:** `isValidDynamicsParams` (`dpGenM0 >= 2`, positive divisors, `0 <= dpDecayNum <= dpDecayDen`, positive `ModeFactor` counts). **Equality:** `Eq DynamicsParams`. |
 | `StateChannel` | `Dynamics.Evolution` — `PolChan \| LoadChan \| ThrottleChan` | **Yes** | Finite 3-constructor enum indexing the nested `EvolutionState` outer `Box`; structural `Eq` and `Ord`. |

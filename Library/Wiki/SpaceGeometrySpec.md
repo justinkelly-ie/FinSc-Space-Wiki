@@ -48,7 +48,7 @@ Because `prfSpreadAndCrossLawUniversal` proves $4 \det(\text{Gram}_i) = A(Q_1, Q
    $$c_{\text{Red}} = \frac{1}{1 - \beta^2} = \gamma^2, \qquad s_{\text{Red}} = -\frac{\beta^2}{1 - \beta^2} = -\gamma^2\beta^2.$$
    For the canonical $(3, 4, 5)$ boost ($\beta = 3/5$), `crossBetween redMetric` yields `25 : 16` ($\gamma^2 = (5/4)^2$) and `spreadBetween redMetric` yields `-9 : 16`, with $25/16 + (-9/16) = 1$ and no square roots anywhere.
 2. **Minkowski Twin Paradox (`A_Red < 0`):** Consider an outbound-and-return worldline triangle `(0, 0) -> (5, 3) -> (10, 0)` under `redMetric`. Both legs have quadrance $Q_1 = Q_2 = 5^2 - 3^2 = 16$ ($\tau_{\text{out}} + \tau_{\text{back}} = 8$), while the inertial stay-at-home leg has $Q_3 = 10^2 = 100$ ($\tau_{\text{stay}} = 10 > 8$). Because the triangle is non-collinear in Minkowski signature, `triangleQuadrea redMetric` flips sign to `-3600 < 0`—expressing the reversed twin proper-time inequality purely polynomially—while the Red Spread Law still holds on all three vertices.
-3. **Einstein Velocity Addition = Red Triple Spread Law:** Collinear velocities satisfy `prfTripleSpreadBlueAndRedUniversal`: composing $\beta_1 = 3/5$ and $\beta_2 = 3/5$ gives $\beta_{12} = (3/5 + 3/5)/(1 + 9/25) = 15/17$, whose Red spread $-225/64$ closes `isTripleSpreadClosed` (`(-9/16, -9/16, -225/64)`) to `0` without $\tanh$ or rapidity logarithms. Meanwhile non-collinear boosts generate a non-zero timelike Wigner–Thomas precession component (`prfWignerThomasPrecession`), `prfDihedronZ2AndCaretLaw` proves $\mathbb{Z}_2$ diagonal/off-diagonal closure and Caret light-cone null separation, and $\mathbb{D}\otimes\mathbb{D}$ embeds Euclidean antisymmetric nested `Box` quaternion units (`prfQuaternionFromDihedronTensor`).
+3. **Einstein Velocity Addition = Red Triple Spread Law:** Collinear velocities satisfy `prfTripleSpreadBlueAndRedUniversal`: composing $\beta_1 = 3/5$ and $\beta_2 = 3/5$ gives $\beta_{12} = (3/5 + 3/5)/(1 + 9/25) = 15/17$, whose Red spread $-225/64$ closes `isTripleSpreadClosed` (`(-9/16, -9/16, -225/64)`) to `0` without $\tanh$ or rapidity logarithms. Meanwhile non-collinear `frameActionBox redMetric` boosts exhibit non-commutativity, `classifyPlaneOn` classifies arbitrary 2-key `Ord k` planar operators (e.g., `PureMultiset` / `BoxNat`-style keys), `prfGeneralZ2AndCaretLaw` proves general $\mathbb{Z}_2$ bipartite grading via `filterNestedBox` (and its 2-key collapse to `partitionDiagOffNested`), `scaleChildrenHMSet (-1)` swaps exponent signs, and `caretNestedHMSet` separates light-cone null vs. interior sectors. (The concrete `2 x 2` spinor/Dihedron and `D (x) D` quaternion realizations live in Layer 4 `FinScPhysics.GaugeSpin`, explained alongside the general case in `FinSc-Physics-Wiki` [`DihedronGeneralAlgebraSpec.md`](../../../FinSc-Physics-Wiki/Library/Wiki/DihedronGeneralAlgebraSpec.md).)
 
 ```idris
 public export
@@ -114,7 +114,7 @@ prfReggeVertexCurvatureRegimes = Refl
 
 ## 4. Chromogeometry, Metric Frames, Wigner–Thomas Precession & $\mathbb{D}\otimes\mathbb{D}$ Quaternions
 
-The compiled suite below verifies all static Layer 2 Chromogeometry, Blue/Red frame composition laws, 5-way `CausalLorentzType` classification, Wigner–Thomas precession antisymmetry, `partitionDiagOffNested` $\mathbb{Z}_2$ grading, and nested `Box` quaternion identities (migrated directly from the top-level suite so Layer 2 owns its full geometric verification):
+The compiled suite below verifies all static Layer 2 Chromogeometry, Blue/Red `frameActionBox` composition laws, 5-way `CausalLorentzType` classification on coordinate-free `PureMultiset` keys (`classifyPlaneOn`), general $\mathbb{Z}_2$ bipartite `filterNestedBox` grading + `partitionDiagOffNested` 2-key collapse, and `HereditaryMSet` Caret algebra (while `2 x 2` Dihedron spinors & Dirac Clifford realizations are verified in Layer 4 `FinSc-Physics-Wiki`):
 
 ```idris
 public export
@@ -151,33 +151,35 @@ checkSpaceGeometrySuite =
       vNegA = fromSeqBox [0, 0, negate gA]
       wB    = actNestedR (frameActionBox redMetric (gR + gB) vNegA) (fromSeqBox [1, 0, 0])
       nB    = (gR + gB) * (gR + gB) + metricQuadrance redMetric vNegA
-      dA1   = dihedron 3 0 0 (-1); dA2 = dihedron 2 0 1 0
       mR1   = frameActionBox redMetric 2 (fromSeqBox [0, 1, 0])
       mR2   = frameActionBox redMetric 3 (fromSeqBox [0, 0, (-1)])
       mR12  = frameActionBox redMetric 6 (fromSeqBox [1, 3, (-2)])
       redOk = isQuadraticTriple (pythGeneratorTriple 2) && (wB == fromSeqBox [90, 54, 0]) &&
               (MkProportion (lookupBox (FS FZ) wB) (lookupBox FZ wB) == MkProportion 3 5) &&
               (spreadBetween redMetric (fromSeqBox [1, 0, 0]) wB == MkProportion (-9) 16) &&
-              (metricQuadrance redMetric wB == nB * nB) && (composeNested mR2 mR1 == mR12)
-      classes = map classifyDihedron
-                  [ dihedron 2 1 0 0, dihedron 2 0 0 (-1), dihedron 3 2 0 2
-                  , dihedron 0 1 0 0, dihedron 1 0 1 0 ]
+              (metricQuadrance redMetric wB == nB * nB) && (composeNested mR2 mR1 == mR12) &&
+              (composeNested mR2 mR1 /= composeNested mR1 mR2)
+      k0    = the PureMultiset emptyHMSet
+      k1    = wrapBox k0
+      sK    = setMirroredEdge id k0 k1 (MkBoxInt 1) BoxLeaf
+      jK    = setMirroredEdge negWeight k0 k1 (MkBoxInt (-1)) BoxLeaf
+      nilK  = subM sK jK
+      idK   = diagEmbedNested (setBox k0 (MkBoxInt 1) (singletonBox k1 (MkBoxInt 1)))
+      classes = map (classifyPlaneOn (k0, k1))
+                  [ scaleM (MkBoxInt 2) idK <+> jK
+                  , scaleM (MkBoxInt 2) idK <+> diagEmbedNested (setBox k0 (MkBoxInt (-1)) (singletonBox k1 (MkBoxInt 1)))
+                  , scaleM (MkBoxInt 3) idK <+> scaleM (MkBoxInt 2) sK <+> scaleM (MkBoxInt 2) jK
+                  , jK
+                  , idK <+> sK ]
       classOk = classes == [ EllipticSpatialRotation, HyperbolicLorentzBoost, ParabolicNullRotation
                            , InvolutionHalfTurn, SingularNullRotor ]
-      p12 = composeNested dA1 dA2
-      p21 = composeNested dA2 dA1
-      t12 = lookupNestedBox (FS FZ) FZ p12 - lookupNestedBox FZ (FS FZ) p12
-      t21 = lookupNestedBox (FS FZ) FZ p21 - lookupNestedBox FZ (FS FZ) p21
-      wigOk = (t12 /= 0) && (t12 == negate t21)
-      gi = quatUnitI; gj = quatUnitJ; gk = quatUnitK
-      mxlOk = (composeNested epsilonDihedron epsilonDihedron == BoxLeaf) &&
-              (composeNested gi gj == gk) && isCanonicalNestedBox quatUnitI
       lcNull = selfCaretHMSet (lightConeBoxHMSet 3 3)
       lcInt  = selfCaretHMSet (lightConeBoxHMSet 5 3)
       (nullPart, intPart) = partitionNullInteriorHMSet lcNull
-      algOk  = (nullPart /= emptyHMSet) && (intPart /= emptyHMSet) &&
+      algOk  = (composeNested nilK nilK == BoxLeaf) &&
+               (nullPart /= emptyHMSet) && (intPart /= emptyHMSet) &&
                (fst (partitionNullInteriorHMSet lcInt) == emptyHMSet) &&
                (scaleExponentsHMSet 2 (spreadZHMSet 2) == caretHMSet (spreadZHMSet 2) (wrapBox (scalarKeyHMSet 2))) &&
-               checkDihedronZ2AndCaretLaw
-  in chromoOk && blueOk && redOk && classOk && wigOk && mxlOk && algOk
+               checkGeneralZ2AndCaretLaw
+  in chromoOk && blueOk && redOk && classOk && algOk
 ```
